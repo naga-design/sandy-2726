@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>N. Sandhiya | Cyber Security Specialist</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;500&family=Inter:wght@300;400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root { --neon-green: #00ff41; --bg-dark: #050505; }
+        body { font-family: 'Inter', sans-serif; background-color: var(--bg-dark); color: #e2e8f0; overflow-x: hidden; }
+        .mono { font-family: 'Fira Code', monospace; }
+        .terminal-glow { box-shadow: 0 0 20px rgba(0, 255, 65, 0.1); border: 1px solid rgba(0, 255, 65, 0.2); }
+        .scanline {
+            width: 100%; height: 2px; background: rgba(0, 255, 65, 0.1);
+            position: absolute; animation: scan 4s linear infinite; z-index: 10; pointer-events: none;
+        }
+        @keyframes scan { from { top: 0; } to { top: 100%; } }
+        .reveal { opacity: 0; transform: translateY(20px); transition: 0.6s all ease; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+    </style>
+</head>
+<body x-data="{ command: '' }">
+
+    <div class="scanline"></div>
+
+    <nav class="fixed w-full z-50 px-6 py-4 bg-black/80 backdrop-blur-md border-b border-white/5">
+        <div class="max-w-6xl mx-auto flex justify-between items-center">
+            <div class="mono text-emerald-500 font-bold tracking-widest text-lg">
+                SANDHIYA_ROOT@SYSTEM:~$
+            </div>
+            <div class="hidden md:flex gap-8 text-xs uppercase tracking-widest font-semibold">
+                <a href="#about" class="hover:text-emerald-400 transition">Access_Bio</a>
+                <a href="#projects" class="hover:text-emerald-400 transition">View_Repo</a>
+                <a href="#contact" class="text-emerald-500 border border-emerald-500/30 px-4 py-1 rounded hover:bg-emerald-500/10 transition">Connect</a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="min-h-screen flex flex-col justify-center items-center px-6 pt-20">
+        <div class="w-full max-w-3xl terminal-glow rounded-lg bg-black/60 overflow-hidden reveal active">
+            <div class="bg-zinc-900 px-4 py-2 flex items-center gap-2 border-b border-white/10">
+                <div class="w-3 h-3 rounded-full bg-red-500"></div>
+                <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+                <div class="w-3 h-3 rounded-full bg-green-500"></div>
+                <span class="mono text-[10px] text-zinc-500 ml-4">ssh sandhiya@127.0.0.1</span>
+            </div>
+            
+            <div class="p-6 mono text-sm md:text-base space-y-4">
+                <div class="text-emerald-500">>> INITIALIZING IDENTITY_VERIFICATION...</div>
+                <div class="text-zinc-400">
+                    NAME: <span class="text-white font-bold">N. SANDHIYA</span><br>
+                    STATUS: <span class="text-white">B.Sc Computer Science with Cyber Security</span><br>
+                    SPECIALIZATION: <span class="text-white">Penetration Testing & Secure Architecture</span>
+                </div>
+                <div class="text-zinc-500 italic">"Securing the web, one packet at a time."</div>
+                
+                <div class="pt-4 flex items-center gap-2">
+                    <span class="text-emerald-500">guest@portfolio:~$</span>
+                    <input type="text" x-model="command" placeholder="type 'help'..." 
+                           class="bg-transparent border-none outline-none text-emerald-400 w-full focus:ring-0">
+                </div>
+                
+                <div x-show="command === 'help'" class="text-zinc-400 text-xs">
+                    Available commands: 'about', 'projects', 'clear'
+                </div>
+            </div>
+        </div>
+        
+        <a href="#about" class="mt-12 animate-bounce text-zinc-500">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg>
+        </a>
+    </section>
+
+    <section id="about" class="py-24 px-6 max-w-5xl mx-auto">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="reveal bg-zinc-900/50 p-6 rounded-xl border border-white/5">
+                <div class="text-emerald-500 text-3xl font-bold mb-2">01</div>
+                <h3 class="font-bold mb-2 uppercase text-xs tracking-tighter">Defense</h3>
+                <p class="text-zinc-400 text-sm italic">Focusing on firewall configuration and threat detection systems.</p>
+            </div>
+            <div class="reveal bg-zinc-900/50 p-6 rounded-xl border border-white/5" style="transition-delay: 100ms;">
+                <div class="text-emerald-500 text-3xl font-bold mb-2">02</div>
+                <h3 class="font-bold mb-2 uppercase text-xs tracking-tighter">Offense</h3>
+                <p class="text-zinc-400 text-sm italic">Identifying vulnerabilities through ethical hacking and audit trials.</p>
+            </div>
+            <div class="reveal bg-zinc-900/50 p-6 rounded-xl border border-white/5" style="transition-delay: 200ms;">
+                <div class="text-emerald-500 text-3xl font-bold mb-2">03</div>
+                <h3 class="font-bold mb-2 uppercase text-xs tracking-tighter">Code</h3>
+                <p class="text-zinc-400 text-sm italic">Writing secure, optimized HTML, CSS, and JS for modern interfaces.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects" class="py-24 px-6 bg-zinc-900/20">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="mono text-2xl text-emerald-500 mb-12">LISTING _PROJECTS...</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                <div class="reveal group">
+                    <div class="h-64 rounded-xl bg-zinc-800 border border-white/5 mb-6 overflow-hidden relative">
+                        <div class="absolute inset-0 flex items-center justify-center opacity-20 group-hover:opacity-40 transition">
+                             <span class="mono text-4xl">[ENCRYPTED]</span>
+                        </div>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2 tracking-tight">Network Traffic Analyzer</h3>
+                    <p class="text-zinc-400 text-sm mb-4">A tool built to monitor and log suspicious packet movements within a local network.</p>
+                    <div class="flex gap-3 mono text-[10px] text-emerald-500">
+                        <span>#PYTHON</span> <span>#WIRESHARK</span> <span>#SECURITY</span>
+                    </div>
+                </div>
+
+                <div class="reveal group" style="transition-delay: 200ms;">
+                    <div class="h-64 rounded-xl bg-zinc-800 border border-white/5 mb-6 overflow-hidden relative">
+                        <div class="absolute inset-0 flex items-center justify-center opacity-20 group-hover:opacity-40 transition">
+                             <span class="mono text-4xl">[FIREWALL]</span>
+                        </div>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2 tracking-tight">Secure Auth Portal</h3>
+                    <p class="text-zinc-400 text-sm mb-4">A frontend portal featuring multi-factor authentication and brute-force protection logic.</p>
+                    <div class="flex gap-3 mono text-[10px] text-emerald-500">
+                        <span>#JAVASCRIPT</span> <span>#B-CRYPT</span> <span>#FRONTEND</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact" class="py-20 text-center border-t border-white/5">
+        <div class="reveal">
+            <p class="mono text-emerald-500 text-xs mb-4 uppercase tracking-[0.3em]">Establish Connection</p>
+            <h2 class="text-4xl font-bold mb-8">N. Sandhiya</h2>
+            <a href="mailto:sandhiya@example.com" class="text-xl hover:text-emerald-500 transition border-b border-emerald-500/20 pb-2">sandhiya@work.com</a>
+        </div>
+        
+        <div class="mt-16 text-zinc-600 text-[10px] mono">
+            SYSTEM STATUS: <span class="text-emerald-900">ENCRYPTED</span> | © 2026 
+        </div>
+    </footer>
+
+    <script>
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                if (elementTop < windowHeight - 100) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+        window.addEventListener("scroll", reveal);
+        reveal();
+    </script>
+</body>
+</html>
